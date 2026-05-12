@@ -1,29 +1,75 @@
 grammar Calculator;
 
-//Gramatica
-prog: stat+;
-
-stat: expr NEWLINE?              #printExpr
-    | ID EQ expr NEWLINE?        #assign
-    | NEWLINE                   #blank
+prog
+    : comando EOF
     ;
 
-expr: expr op=(MUL|DIV) expr    #MulDiv
-    | expr op=(ADD|SUB) expr    #AddSub
-    | INT                       #int
-    | ID                        #id
-    | LPAREN expr RPAREN        #parens
+comando
+    : prefijoComando nombreComando argumento*
     ;
 
-//Lexemas
-MUL : '*';
-DIV : '/';
-ADD : '+';
-SUB : '-';
-EQ: '=';
-ID : [a-zA-Z]+;
-INT : [0-9];
-LPAREN : '(';
-RPAREN : ')';
-NEWLINE:'\r'? '\n';
-WS: [ \t]+ -> skip;
+prefijoComando
+    : EXCLAMACION
+    | BARRA
+    | NUMERAL
+    | AMPERSAND
+    ;
+
+nombreComando
+    : PALABRA
+    ;
+
+argumento
+    : argumentoPosicional
+    | argumentoOpcional
+    ;
+
+argumentoPosicional
+    : PALABRA
+    | NUMERO
+    | USUARIO
+    ;
+
+argumentoOpcional
+    : GUION PALABRA IGUAL PALABRA
+    ;
+
+PALABRA
+    : [a-zA-Z]+
+    ;
+
+NUMERO
+    : [0-9]+
+    ;
+
+USUARIO
+    : '@' [a-zA-Z]+
+    ;
+
+GUION
+    : '--'
+    ;
+
+IGUAL
+    : '='
+    ;
+
+EXCLAMACION
+    : '!'
+    ;
+
+BARRA
+    : '/'
+    ;
+
+NUMERAL
+    : '#'
+    ;
+
+AMPERSAND
+    : '&'
+    ;
+
+WS
+    : [ \t\r\n]+ -> skip
+    ;

@@ -1,62 +1,73 @@
-import CalculatorLexer from "./generated/CalculatorLexer.js";
-import CalculatorParser from "./generated/CalculatorParser.js";
-import { CustomCalculatorListener } from "./CustomCalculatorListener.js";
-import { CustomCalculatorVisitor } from "./CustomCalculatorVisitor.js";
-import antlr4, { CharStreams, CommonTokenStream, ParseTreeWalker } from "antlr4";
-import readline from 'readline';
+import antlr4 from 'antlr4';
+import CalculatorLexer from './generated/CalculatorLexer.js';
+import CalculatorParser from './generated/CalculatorParser.js';
+import { CustomCalculatorVisitor } from './CustomCalculatorVisitor.js';
 import fs from 'fs';
 
-async function main() {
-    let input;
+let hayErrores = false;
 
-    // Intento leer la entrada desde el archivo input - en forma sincrona.
-    try {
-        input = fs.readFileSync('input.txt', 'utf8');
-    } catch (err) {
-        // Si no es posible leer el archivo, solicitar la entrada del usuario por teclado
-        input = await leerCadena(); // Simula lectura síncrona
-        console.log(input);
+const input = fs.readFileSync('input.txt', 'utf8');
+
+const chars = new antlr4.InputStream(input);
+
+const lexer = new CalculatorLexer(chars);
+
+lexer.removeErrorListeners();
+
+lexer.addErrorListener({
+    syntaxError(recognizer, offendingSymbol, line, column, msg) {
+
+        hayErrores = true;
+
+        console.log(
+            `Error léxico en línea ${line}, columna ${column}: símbolo no reconocido`
+        );
     }
+});
 
-    // Proceso la entrada con el analizador e imprimo el arbol de analisis en formato texto
-    let inputStream = CharStreams.fromString(input);
-    let lexer = new CalculatorLexer(inputStream);
-    let tokenStream = new CommonTokenStream(lexer);
-    let parser = new CalculatorParser(tokenStream);
-    let tree = parser.prog();
-    
-    // Verifico si se produjeron errores
-    if (parser.syntaxErrorsCount > 0) {
-        console.error("\nSe encontraron errores de sintaxis en la entrada.");
-    } 
-    else {
-        console.log("\nEntrada válida.");
-        const cadena_tree = tree.toStringTree(parser.ruleNames);
-        console.log(`Árbol de derivación: ${cadena_tree}`);
+const tokens = new antlr4.CommonTokenStream(lexer);
 
-        // Utilizo un listener y un walker para recorrer el arbol e indicar cada vez que reconoce una sentencia (stat)
-        //const listener = new CustomCalculatorListener();
-        // ParseTreeWalker.DEFAULT.walk(listener, tree);
+const parser = new CalculatorParser(tokens);
 
-        // Utilizo un visitor para visitar los nodos que me interesan de mi arbol
-        const visitor = new CustomCalculatorVisitor();
-        visitor.visit(tree);   
+parser.removeErrorListeners();
+
+parser.addErrorListener({
+    syntaxError(recognizer, offendingSymbol, line, column, msg) {
+
+        hayErrores = true;
+
+        console.log(
+            `Error sintáctico en línea ${line}, columna ${column}: ${msg}`
+        );
     }
+});
+
+parser.buildParseTrees = true;
+
+const tree = parser.prog();
+
+if (!hayErrores) {
+
+console.log("Entrada válida");
+
+console.log("\nÁrbol sintáctico:");
+console.log(tree.toStringTree(parser.ruleNames));
+
+console.log("\nTabla de Tokens:");
+
+tokens.fill();
+
+tokens.tokens.forEach(token => {
+    if (token.type !== -1) {
+        console.log(
+            `Lexema: ${token.text} -> Token: ${parser.symbolicNames[token.type]}`
+        );
+    }
+});
+
+console.log("\nInterpretación:");
+
+const visitor = new CustomCalculatorVisitor();
+
+visitor.visit(tree);
 }
-
-function leerCadena() {
-    const rl = readline.createInterface({
-        input: process.stdin,
-        output: process.stdout
-    });
-
-    return new Promise(resolve => {
-        rl.question("Ingrese una cadena: ", (answer) => {
-            rl.close();
-            resolve(answer);
-        });
-    });
-}
-
-// Ejecuta la función principal
-main();

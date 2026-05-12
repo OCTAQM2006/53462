@@ -1,4 +1,4 @@
-// Generated from c://Users//Mariana//OneDrive - docentes.frm.utn.edu.ar//SSL//2025//ANTLR4//antlr-calculator-project//Calculator.g4 by ANTLR 4.13.1
+// Generated from c:/GIT/Git/tp-antlr/Calculator.g4 by ANTLR 4.13.1
 import org.antlr.v4.runtime.tree.ParseTreeListener;
 
 /**
@@ -17,23 +17,43 @@ public interface CalculatorListener extends ParseTreeListener {
 	 */
 	void exitProg(CalculatorParser.ProgContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link CalculatorParser#stat}.
+	 * Enter a parse tree produced by {@link CalculatorParser#comando}.
 	 * @param ctx the parse tree
 	 */
-	void enterStat(CalculatorParser.StatContext ctx);
+	void enterComando(CalculatorParser.ComandoContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link CalculatorParser#stat}.
+	 * Exit a parse tree produced by {@link CalculatorParser#comando}.
 	 * @param ctx the parse tree
 	 */
-	void exitStat(CalculatorParser.StatContext ctx);
+	void exitComando(CalculatorParser.ComandoContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link CalculatorParser#expr}.
+	 * Enter a parse tree produced by {@link CalculatorParser#prefijoComando}.
 	 * @param ctx the parse tree
 	 */
-	void enterExpr(CalculatorParser.ExprContext ctx);
+	void enterPrefijoComando(CalculatorParser.PrefijoComandoContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link CalculatorParser#expr}.
+	 * Exit a parse tree produced by {@link CalculatorParser#prefijoComando}.
 	 * @param ctx the parse tree
 	 */
-	void exitExpr(CalculatorParser.ExprContext ctx);
+	void exitPrefijoComando(CalculatorParser.PrefijoComandoContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CalculatorParser#nombreComando}.
+	 * @param ctx the parse tree
+	 */
+	void enterNombreComando(CalculatorParser.NombreComandoContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CalculatorParser#nombreComando}.
+	 * @param ctx the parse tree
+	 */
+	void exitNombreComando(CalculatorParser.NombreComandoContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CalculatorParser#argumento}.
+	 * @param ctx the parse tree
+	 */
+	void enterArgumento(CalculatorParser.ArgumentoContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CalculatorParser#argumento}.
+	 * @param ctx the parse tree
+	 */
+	void exitArgumento(CalculatorParser.ArgumentoContext ctx);
 }

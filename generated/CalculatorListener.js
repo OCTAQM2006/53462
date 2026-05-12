@@ -1,4 +1,4 @@
-// Generated from c://Users//Mariana//OneDrive - docentes.frm.utn.edu.ar//SSL//2025//ANTLR4//antlr-calculator-project//Calculator.g4 by ANTLR 4.13.2
+// Generated from Calculator.g4 by ANTLR 4.13.2
 // jshint ignore: start
 import antlr4 from 'antlr4';
 
@@ -14,75 +14,57 @@ export default class CalculatorListener extends antlr4.tree.ParseTreeListener {
 	}
 
 
-	// Enter a parse tree produced by CalculatorParser#printExpr.
-	enterPrintExpr(ctx) {
+	// Enter a parse tree produced by CalculatorParser#comando.
+	enterComando(ctx) {
 	}
 
-	// Exit a parse tree produced by CalculatorParser#printExpr.
-	exitPrintExpr(ctx) {
-	}
-
-
-	// Enter a parse tree produced by CalculatorParser#assign.
-	enterAssign(ctx) {
-	}
-
-	// Exit a parse tree produced by CalculatorParser#assign.
-	exitAssign(ctx) {
+	// Exit a parse tree produced by CalculatorParser#comando.
+	exitComando(ctx) {
 	}
 
 
-	// Enter a parse tree produced by CalculatorParser#blank.
-	enterBlank(ctx) {
+	// Enter a parse tree produced by CalculatorParser#prefijoComando.
+	enterPrefijoComando(ctx) {
 	}
 
-	// Exit a parse tree produced by CalculatorParser#blank.
-	exitBlank(ctx) {
-	}
-
-
-	// Enter a parse tree produced by CalculatorParser#parens.
-	enterParens(ctx) {
-	}
-
-	// Exit a parse tree produced by CalculatorParser#parens.
-	exitParens(ctx) {
+	// Exit a parse tree produced by CalculatorParser#prefijoComando.
+	exitPrefijoComando(ctx) {
 	}
 
 
-	// Enter a parse tree produced by CalculatorParser#MulDiv.
-	enterMulDiv(ctx) {
+	// Enter a parse tree produced by CalculatorParser#nombreComando.
+	enterNombreComando(ctx) {
 	}
 
-	// Exit a parse tree produced by CalculatorParser#MulDiv.
-	exitMulDiv(ctx) {
-	}
-
-
-	// Enter a parse tree produced by CalculatorParser#AddSub.
-	enterAddSub(ctx) {
-	}
-
-	// Exit a parse tree produced by CalculatorParser#AddSub.
-	exitAddSub(ctx) {
+	// Exit a parse tree produced by CalculatorParser#nombreComando.
+	exitNombreComando(ctx) {
 	}
 
 
-	// Enter a parse tree produced by CalculatorParser#id.
-	enterId(ctx) {
+	// Enter a parse tree produced by CalculatorParser#argumento.
+	enterArgumento(ctx) {
 	}
 
-	// Exit a parse tree produced by CalculatorParser#id.
-	exitId(ctx) {
+	// Exit a parse tree produced by CalculatorParser#argumento.
+	exitArgumento(ctx) {
 	}
 
 
-	// Enter a parse tree produced by CalculatorParser#int.
-	enterInt(ctx) {
+	// Enter a parse tree produced by CalculatorParser#argumentoPosicional.
+	enterArgumentoPosicional(ctx) {
 	}
 
-	// Exit a parse tree produced by CalculatorParser#int.
-	exitInt(ctx) {
+	// Exit a parse tree produced by CalculatorParser#argumentoPosicional.
+	exitArgumentoPosicional(ctx) {
+	}
+
+
+	// Enter a parse tree produced by CalculatorParser#argumentoOpcional.
+	enterArgumentoOpcional(ctx) {
+	}
+
+	// Exit a parse tree produced by CalculatorParser#argumentoOpcional.
+	exitArgumentoOpcional(ctx) {
 	}
 
 
